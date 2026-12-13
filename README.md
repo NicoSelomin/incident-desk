@@ -39,3 +39,8 @@ Construire progressivement une application métier complète et sécurisée (aut
 - Layout dédié `layouts/dashboard.blade.php` avec barre de navigation, compteurs par statut et script anti-bfcache (`pageshow`).
 - Middleware `PreventBackHistory` (en-têtes `Cache-Control` / `Pragma` / `Expires`) sur les routes protégées.
 - Validation renforcée à l'inscription (adresse e-mail complète avec extension de domaine et mot de passe fort : majuscule, minuscule, chiffre, caractère spécial).
+
+## Mini-dashboard, validation dynamique et protection historique (V1)
+- Layout dedie `layouts/dashboard.blade.php` avec barre de navigation, compteurs par statut et script anti-bfcache (`pageshow`).
+- Middleware `PreventBackHistory` (`Cache-Control`, `Pragma`, `Expires`) sur les routes protegees.
+- Validation renforcee a l'inscription (e-mail complet avec extension de domaine et mot de passe fort : majuscule, minuscule, chiffre, caractere special) accompagnee d'un checker de force en direct et d'erreurs dynamiques sans bulle HTML native.

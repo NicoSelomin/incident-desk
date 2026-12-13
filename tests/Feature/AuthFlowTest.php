@@ -41,3 +41,15 @@ test('un utilisateur existant peut se connecter et se deconnecter', function () 
     $logoutResponse->assertRedirect('/login');
     $this->assertGuest();
 });
+
+test('l inscription rejette une adresse incomplete ou un mot de passe faible', function () {
+    $response = $this->post('/register', [
+        'name' => 'Test Invalide',
+        'email' => 'utilisateur@gmail',
+        'password' => 'faible',
+        'password_confirmation' => 'faible',
+    ]);
+
+    $response->assertSessionHasErrors(['email', 'password']);
+    $this->assertGuest();
+});

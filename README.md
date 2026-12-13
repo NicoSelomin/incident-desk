@@ -29,3 +29,8 @@ Construire progressivement une application métier complète et sécurisée (aut
 - Controle d'acces strict via `IncidentPolicy` (`view`, `update`, `delete`) contre les acces inter-utilisateurs (IDOR).
 - Filtrage par statut et priorite, validation stricte et gestion automatique de `resolved_at`.
 - Tests de securite et de flux dans `tests/Feature/IncidentSecurityTest.php`.
+
+## Mini-dashboard et renforcement de la validation (V1)
+- Layout dédié `layouts/dashboard.blade.php` avec navigation, compteurs de statut et vues incidents élargies.
+- Validation renforcée à l'inscription : adresse e-mail complète avec extension de domaine et mot de passe fort (majuscule, minuscule, chiffre, caractère spécial).
+- Tests d'inscription mis à jour dans `tests/Feature/AuthFlowTest.php`.

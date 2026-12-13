@@ -13,7 +13,16 @@ class IncidentController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = $request->user()->incidents()->latest();
+        $baseQuery = $request->user()->incidents();
+
+        $stats = [
+            'total' => (clone $baseQuery)->count(),
+            'open' => (clone $baseQuery)->where('statut', 'open')->count(),
+            'in_progress' => (clone $baseQuery)->where('statut', 'in_progress')->count(),
+            'resolved' => (clone $baseQuery)->whereIn('statut', ['resolved', 'closed'])->count(),
+        ];
+
+        $query = (clone $baseQuery)->latest();
 
         if ($request->filled('statut')) {
             $query->where('statut', $request->string('statut'));
@@ -27,6 +36,7 @@ class IncidentController extends Controller
 
         return view('incidents.index', [
             'incidents' => $incidents,
+            'stats' => $stats,
             'filters' => [
                 'statut' => $request->string('statut')->toString(),
                 'priorite' => $request->string('priorite')->toString(),

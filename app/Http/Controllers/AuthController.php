@@ -62,13 +62,30 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'email' => [
+                'required',
+                'string',
+                'max:255',
+                'email:rfc',
+                'regex:/^[^@\s]+@[^@\s.]+\.[^@\s.]{2,}$/',
+                'unique:users,email',
+            ],
+            'password' => [
+                'required',
+                'confirmed',
+                Password::min(8)
+                    ->mixedCase()
+                    ->letters()
+                    ->numbers()
+                    ->symbols(),
+            ],
+        ], [
+            'email.regex' => 'Veuillez saisir une adresse e-mail complète avec extension de domaine (ex. nom@domaine.com).',
         ]);
 
         $user = User::create([
             'name' => $validated['name'],
-            'email' => $validated['email'],
+            'email' => Str::lower(trim($validated['email'])),
             'password' => $validated['password'],
             'role' => 'member',
         ]);

@@ -21,9 +21,12 @@
         </div>
 
         <div>
-            <label for="password" class="block text-sm font-medium text-slate-700">Mot de passe (8 caractères minimum)</label>
+            <label for="password" class="block text-sm font-medium text-slate-700">Mot de passe</label>
             <input id="password" name="password" type="password" required
                 class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+            <p class="mt-1 text-xs text-slate-500">
+                8 caractères minimum avec majuscule, minuscule, chiffre et caractère spécial.
+            </p>
         </div>
 
         <div>

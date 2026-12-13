@@ -17,3 +17,9 @@ Construire progressivement une application métier complète et sécurisée (aut
 - Table `incidents` reliee a `users` (`user_id` en suppression cascade, `assigned_to` nullable en `nullOnDelete`).
 - Protection des cles etrangeres (`user_id`, `assigned_to`) hors de `$fillable`.
 - Tests automatises ajoutes dans `tests/Feature/IncidentModelTest.php`.
+
+## Authentification et securite de session (V1)
+- Inscription, connexion et deconnexion via `AuthController`.
+- Protection anti-force brute avec `RateLimiter` et regeneration de session a la connexion/deconnexion.
+- Role `member` force cote serveur lors de l'inscription et autorise via `#[Fillable]` sur `User`.
+- Tests automatises dans `tests/Feature/AuthFlowTest.php`.

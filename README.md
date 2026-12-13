@@ -12,3 +12,8 @@ Construire progressivement une application métier complète et sécurisée (aut
 
 ## Journal d'avancement
 - **Initialisation :** projet Laravel 13 créé et versionné sous Git (`9ef9d37`).
+
+## Modelisation des incidents (V1)
+- Table `incidents` reliee a `users` (`user_id` en suppression cascade, `assigned_to` nullable en `nullOnDelete`).
+- Protection des cles etrangeres (`user_id`, `assigned_to`) hors de `$fillable`.
+- Tests automatises ajoutes dans `tests/Feature/IncidentModelTest.php`.

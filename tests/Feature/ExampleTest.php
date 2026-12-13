@@ -1,7 +1,7 @@
 <?php
 
-it('returns a successful response', function () {
-    $response = $this->get('/');
-
-    $response->assertStatus(200);
+it('redirects root to login when guest', function () {
+    $this->get('/')
+        ->assertStatus(302)
+        ->assertRedirect('/login');
 });

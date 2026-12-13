@@ -23,3 +23,9 @@ Construire progressivement une application métier complète et sécurisée (aut
 - Protection anti-force brute avec `RateLimiter` et regeneration de session a la connexion/deconnexion.
 - Role `member` force cote serveur lors de l'inscription et autorise via `#[Fillable]` sur `User`.
 - Tests automatises dans `tests/Feature/AuthFlowTest.php`.
+
+## Gestion des incidents et prevention IDOR (V1)
+- CRUD complet des incidents via `IncidentController` protege par `auth`.
+- Controle d'acces strict via `IncidentPolicy` (`view`, `update`, `delete`) contre les acces inter-utilisateurs (IDOR).
+- Filtrage par statut et priorite, validation stricte et gestion automatique de `resolved_at`.
+- Tests de securite et de flux dans `tests/Feature/IncidentSecurityTest.php`.
